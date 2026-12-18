@@ -325,116 +325,134 @@ function initPrismText() {
 }
 
 /* ───────────── 업무 도구 허브 ─────────────
-   도구를 들어올 때마다 무작위 순서로 보여 준다(1·6·11번째는 큰 카드). 주소는 아래 목록 그대로. */
-// 이사님 지시(2026-11-09): 사업부 관리자 메뉴 권한 표(#matrix)의 19개·주소로 교체
-// 이사님 지시(2026-11-17): 상품통합분석기·실전 질병정보 화법도우미·실전 DB영업 화법도우미·N대 종수술 답변기 삭제(남은 도구 14개)
+   업무별 고정 순서 17개. 빠른 실행은 아래 목록의 바로가기이며 도구 수에 더하지 않는다. */
 const TOOLS_CONFIG = [
-  { name: 'AI 질문', description: '업무가 막힐 때 AI에게 묻는 질문창', type: 'link', url: 'https://www.primeasset.info/members/#home', category: 'ai tool' },
-  { name: 'AI영업비서', description: '고객 화법 추천·상담 연습·영업 점검', type: 'link', url: 'https://www.primeasset.info/members/coach/', category: 'ai tool' },
-  { name: '다보이는 보험비교 카페', description: '고객이 보험을 비교하고 묻는 카페', type: 'link', url: 'https://cafe.naver.com/launcher01', category: 'website' },
-  // 이사님 지시(2026-11-12): 레몬보험 보험비교 카페 삭제
-  { name: '보험보상답변기', description: '보험금 지급 기준·비슷한 사례 답변', type: 'link', url: 'https://www.primeasset.info/members/claim/', category: 'ai tool' },
-  { name: '전산답변기', description: '보험사 전산 메뉴 위치·처리 순서', type: 'link', url: 'https://www.primeasset.info/members/it/', category: 'ai tool' },
-  { name: '프라임에셋 내부인트라넷 팜스', description: '증명서 발급·보험사 전산 접속', type: 'link', url: 'https://www.pams.kr/fc/mainfc.jsp', category: 'website' },
-  { name: '프리미엄 자료검색기', description: '업무 자료 주제별 통합 검색', type: 'link', url: 'https://script.google.com/macros/s/AKfycbx2R0eWsh6J9MyUPZahLHJj1bDiSdh1Ei147OOVJ85fCVZv1R-RQCeYIYgrkLiy7eh_/exec', category: 'web app' },
-  { name: '최신보험뉴스', description: '보험업계 최신 기사 주제별 모음', type: 'link', url: 'https://www.primeasset.info/news/', category: 'website' },
-  { name: '보험정보공유카페', description: '설계사 전용 보험 자료 카페', type: 'link', url: 'https://cafe.naver.com/prime188', category: 'website' },
-  { name: '프리미엄 상품저장소카페', description: '설계사 전용 상품 자료 카페', type: 'link', url: 'https://cafe.naver.com/insuconcept', category: 'website' },
-  { name: '프리미엄 디비영업저장소 카페', description: '설계사 전용 DB영업 자료 카페', type: 'link', url: 'https://cafe.naver.com/primedbsales', category: 'website' },
-  { name: '보험설계사끼리 카페', description: '소식지·실무 자료 나눔 카페', type: 'link', url: 'https://cafe.naver.com/cashtech', category: 'website' },
-  { name: '사업부 분기별 성과판', description: '사업부 실적 본부·보험사별 현황', type: 'link', url: 'https://script.google.com/macros/s/AKfycbxjuozPcdGt3mFGq8og6OiL4QKfxYXO_KGWgTZys098lrrSCTRsX-M2mWABY0deaVHp/exec', category: 'web app' },
-  { name: '188본부 시스템 안내서', description: '새로 온 설계사 시작 안내서', type: 'link', url: 'https://188.primeasset.info/system/', category: 'web app' }
+  { name: 'AI 질문', description: '보험 업무에서 궁금한 내용을 물어봅니다.', url: 'https://www.primeasset.info/members/#home', group: 'consulting', quick: true },
+  { name: 'AI영업비서 · 실전상담 통합코치', title: 'AI영업비서', subtitle: '실전상담 통합코치', description: '고객에게 할 말을 준비하고 상담을 연습합니다.', url: 'https://www.primeasset.info/members/coach/', group: 'consulting', quick: true },
+  { name: '법인영업 지원', description: '회사에 맞는 지원사업을 찾고 방문 상담을 준비합니다.', url: 'https://www.primeasset.info/members/b2b/', group: 'consulting' },
+  { name: '설계안요약', description: '설계서 PDF를 요약하고 여러 견적을 비교합니다.', url: 'https://www.primeasset.info/members/plan/', group: 'consulting', status: '시험 중' },
+  { name: '보험보상답변기', description: '보험금 보상 질문을 기준과 사례로 확인합니다.', url: 'https://www.primeasset.info/members/claim/', group: 'claims', quick: true },
+  { name: '전산답변기', description: '보험사 전산 메뉴와 처리 순서를 찾습니다.', url: 'https://www.primeasset.info/members/it/', group: 'claims', quick: true },
+  { name: '프라임에셋 내부인트라넷 팜스', description: '증명서를 발급하고 보험사 전산으로 이동합니다.', url: 'https://www.pams.kr/fc/mainfc.jsp', group: 'claims' },
+  { name: '프리미엄 자료검색기', description: '필요한 업무 자료를 주제별로 찾습니다.', url: 'https://script.google.com/macros/s/AKfycbx2R0eWsh6J9MyUPZahLHJj1bDiSdh1Ei147OOVJ85fCVZv1R-RQCeYIYgrkLiy7eh_/exec', group: 'materials' },
+  { name: '작성글모음', description: '보험 정보 글 초안을 골라 내 보관함에 담습니다.', url: 'https://www.primeasset.info/members/articles/', group: 'materials' },
+  { name: '프리미엄 상품저장소 카페', description: '상품을 설명할 때 참고할 자료를 찾습니다.', url: 'https://cafe.naver.com/insuconcept', group: 'materials' },
+  { name: '프리미엄 디비영업저장소 카페', description: '고객에게 연락하고 상담할 때 참고할 자료를 찾습니다.', url: 'https://cafe.naver.com/primedbsales', group: 'materials' },
+  { name: '사업부 분기별 성과판', description: '본부별·보험사별 사업부 실적을 봅니다.', url: 'https://script.google.com/macros/s/AKfycbxjuozPcdGt3mFGq8og6OiL4QKfxYXO_KGWgTZys098lrrSCTRsX-M2mWABY0deaVHp/exec', group: 'performance' },
+  { name: '다보이는 보험비교 카페', description: '고객의 보험 비교 질문과 답변을 봅니다.', url: 'https://cafe.naver.com/launcher01', group: 'community' },
+  { name: '보험정보공유카페', description: '설계사들이 공유한 보험 자료를 찾습니다.', url: 'https://cafe.naver.com/prime188', group: 'community' },
+  { name: '보험설계사끼리 카페', description: '설계사 소식과 실무 자료를 나눕니다.', url: 'https://cafe.naver.com/cashtech', group: 'community' },
+  { name: '최신보험뉴스', description: '보험업계의 새 소식을 모아 봅니다.', url: 'https://www.primeasset.info/news/', group: 'community' },
+  { name: '188본부 시스템 안내서', description: '처음 이용할 업무 시스템과 시작 순서를 알아봅니다.', url: 'https://188.primeasset.info/system/', group: 'start' }
 ];
-const TOOL_LINKS = new Set(['188본부 시스템 안내서', '사업부 분기별 성과판', '최신보험뉴스']);
-const SVG_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">';
-const TOOL_KINDS = {
-  website: { label: '웹사이트', icon: `${SVG_OPEN}<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg>` },
-  'ai tool': { label: 'AI 도구', icon: `${SVG_OPEN}<path d="M12 3.5l1.7 4.8 4.8 1.7-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>` },
-  'web app': { label: '웹앱', icon: `${SVG_OPEN}<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>` },
-  internal: { label: '내부 전용', icon: `${SVG_OPEN}<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>` }
-};
-const kindOf = item => (item.type === 'locked' ? 'internal' : item.category);
+const TOOL_GROUPS = [
+  { id: 'consulting', name: '고객상담' },
+  { id: 'claims', name: '보상·전산' },
+  { id: 'materials', name: '영업자료' },
+  { id: 'performance', name: '실적' },
+  { id: 'community', name: '커뮤니티·소식' },
+  { id: 'start', name: '처음 이용' }
+];
 
 function initToolsHub() {
-  const section = $('#tools'), grid = $('[data-tools-grid]'), toast = $('.tools-toast'), legend = $('[data-tools-legend]');
-  if (!section || !grid) return;
-  const items = [...TOOLS_CONFIG];
-  for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
-  window.__TOOLS_ORDER__ = items.map(item => item.name);
+  const section = $('#tools');
+  if (!section) return;
+  const quick = $('[data-tools-quick]', section), nav = $('[data-tools-nav]', section), groups = $('[data-tools-groups]', section);
+  if (!quick || !nav || !groups) return;
+  window.__TOOLS_ORDER__ = TOOLS_CONFIG.map(item => item.name);
   window.__TOOLS_CONFIG__ = TOOLS_CONFIG;
 
-  if (legend) {
-    const counts = {};
-    TOOLS_CONFIG.forEach(item => { const k = kindOf(item); counts[k] = (counts[k] || 0) + 1; });
-    legend.innerHTML = Object.keys(TOOL_KINDS).filter(k => counts[k]).map(k => `<li>${TOOL_KINDS[k].icon}${TOOL_KINDS[k].label} <b>${counts[k]}</b></li>`).join('');
-  }
-
-  const largeSlots = new Set([0, 5, 10]);
-  let toastTimer = 0;
-  const showToast = () => {
-    if (!toast) return;
-    toast.classList.add('is-active');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('is-active'), 1500);
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
   };
-  const copyUrl = async url => {
-    try { await navigator.clipboard.writeText(url); } catch (e) {
-      const input = document.createElement('textarea');
-      input.value = url;
-      input.setAttribute('readonly', '');
-      input.style.position = 'fixed';
-      input.style.opacity = '0';
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      input.remove();
-    }
-    showToast();
+  const linkFor = (item, cls) => {
+    const link = el('a', cls);
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.dataset.toolName = item.name;
+    link.setAttribute('aria-label', `${item.name}${item.status ? ` · ${item.status}` : ''} — 새 창 열기`);
+    return link;
   };
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const arrow = cls => {
+    const node = el('span', cls, '↗');
+    node.setAttribute('aria-hidden', 'true');
+    return node;
+  };
 
-  items.forEach((item, index) => {
-    const kind = TOOL_KINDS[kindOf(item)] || TOOL_KINDS.website;
-    const large = largeSlots.has(index);
-    const card = el(item.type === 'link' ? 'a' : 'article', `tools-card${large ? ' is-large' : ''}${item.type === 'locked' ? ' is-locked' : ''}`);
-    card.style.setProperty('--delay', `${index * 0.06}s`);
-    card.dataset.toolName = item.name;
-    card.dataset.toolType = item.type;
-    // 이사님 지시(2026-11-09): 19개 모두 누르면 열림(11-07 '3개만' 규칙 대체)
-    const linked = item.type === 'link' && !!item.url;
-    if (linked) { card.href = item.url; card.target = '_blank'; card.rel = 'noopener noreferrer'; }
-
-    const top = el('div', 'tools-card__top');
-    const type = el('span', 'tools-card__type');
-    type.innerHTML = kind.icon;
-    type.append(item.type === 'locked' ? 'internal' : item.category);
-    top.append(el('span', 'tools-card__number', String(index + 1).padStart(2, '0')), type);
-
-    const body = el('div', 'tools-card__body');
-    body.append(el('h3', '', item.name), el('p', '', item.description));
-
-    if (large) {
-      const glyph = el('span', 'tools-card__glyph');
-      glyph.innerHTML = kind.icon;
-      card.append(glyph);
-    }
-    card.append(top, body);
-    grid.append(card);
-    bindCardLight(card, 10);
+  quick.replaceChildren();
+  nav.replaceChildren();
+  groups.replaceChildren();
+  TOOLS_CONFIG.filter(item => item.quick).forEach(item => {
+    const link = linkFor(item, 'tools-quick-card');
+    link.append(el('span', 'tools-quick-card__title', item.title || item.name), arrow('tools-quick-card__arrow'));
+    quick.append(link);
   });
 
-  const reveal = () => {
-    section.classList.add('tools-visible');
-    $$('.tools-card', grid).forEach(card => {
-      if (reduced) { card.classList.add('is-visible'); return; }
-      setTimeout(() => card.classList.add('is-visible'), Number.parseFloat(card.style.getPropertyValue('--delay')) * 1000);
+  TOOL_GROUPS.forEach((group, index) => {
+    const id = `tools-${group.id}`, headingId = `${id}-title`;
+    const block = el('section', 'tools-group');
+    block.id = id;
+    block.tabIndex = -1;
+    block.setAttribute('aria-labelledby', headingId);
+    const heading = el('h3', 'tools-group__title');
+    heading.id = headingId;
+    const number = el('span', 'tools-group__number', String(index + 1).padStart(2, '0'));
+    number.setAttribute('aria-hidden', 'true');
+    heading.append(number, document.createTextNode(group.name));
+    const grid = el('div', 'tools-group__grid');
+
+    TOOLS_CONFIG.filter(item => item.group === group.id).forEach(item => {
+      const card = linkFor(item, 'tools-card');
+      const title = el('h4', 'tools-card__title', item.title || item.name);
+      card.append(title);
+      if (item.subtitle) card.append(el('span', 'tools-card__subtitle', item.subtitle));
+      if (item.status) card.append(el('span', 'tools-card__badge', item.status));
+      card.append(el('p', 'tools-card__description', item.description), arrow('tools-card__arrow'));
+      grid.append(card);
+    });
+    block.append(heading, grid);
+    groups.append(block);
+
+    const category = el('a', 'tools-category', group.name);
+    category.href = `#${id}`;
+    category.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // 기본 해시 이동을 유지하면서 다음 Tab이 선택한 묶음의 첫 도구로 이어지게 한다.
+      block.focus({ preventScroll: true });
+    });
+    nav.append(category);
+  });
+
+  const syncCategory = () => {
+    $$('.tools-category', nav).forEach(category => {
+      if (category.hash === location.hash) category.setAttribute('aria-current', 'location');
+      else category.removeAttribute('aria-current');
     });
   };
-  if (reduced || !hasIO) { reveal(); return; }
-  const ob = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) { reveal(); ob.disconnect(); }
-  }, { threshold: 0.12 });
-  ob.observe(grid);
+  addEventListener('hashchange', syncCategory);
+  syncCategory();
+
+  section.addEventListener('focusin', event => {
+    const link = event.target.closest('.tools-card, .tools-quick-card');
+    if (!link) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== link) return;
+      const rect = link.getBoundingClientRect();
+      const covered = [$('.nav'), nav.closest('.tools-nav'), $('[data-sticky-cta].is-on')].some(menu => {
+        if (!menu) return false;
+        const style = getComputedStyle(menu), box = menu.getBoundingClientRect();
+        if (!['fixed', 'sticky'].includes(style.position) || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+        return box.width > 0 && box.height > 0 && rect.left < box.right && rect.right > box.left && rect.top < box.bottom + 6 && rect.bottom > box.top - 6;
+      });
+      if (covered || rect.top < 0 || rect.bottom > innerHeight) {
+        link.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    });
+  });
 }
 
 /* ───────────── 상담 영역 금가루 ─────────────

@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/assets/design-tokens.css?v=20261001-v4">
-  <link rel="stylesheet" href="/future188-v2/main.css?v=20261109-t1">
+  <link rel="stylesheet" href="/future188-v2/main.css?v=20261218-hub-b">
   <link rel="stylesheet" href="/assets/hub-menu.css?v=20261001-v4">
   <link rel="stylesheet" href="/assets/g188-systems.css?v=20261106-t42">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
@@ -648,12 +648,18 @@
     </details>
   </section>
 
-    <section id="tools" class="tools section">
+    <section id="tools" class="tools section" aria-labelledby="tools-title">
       <div class="shell">
-        <header class="section-head reveal"><p class="eyebrow"><span class="eyebrow__num">02</span>Work System</p><h2>업무 도구 <em>허브</em></h2><p class="section-desc">설계사가 반복해서 쓰는 실전 도구를 한곳에 연결합니다.</p></header>
-        <ul class="tools-legend reveal" data-tools-legend aria-label="도구 종류"></ul>
-        <div class="tools-bento" data-tools-grid></div>
-        <div class="tools-toast" role="status" aria-live="polite">링크가 복사되었습니다</div>
+        <header class="section-head"><p class="eyebrow"><span class="eyebrow__num">02</span>188본부 업무지원</p><h2 id="tools-title">업무 도구 <em>허브</em></h2><p class="section-desc">업무별로 모은 17개 도구.<br>지금 필요한 업무부터 바로 찾아보세요.</p></header>
+        <section class="tools-quick" aria-labelledby="tools-quick-title">
+          <div class="tools-quick__head"><h3 id="tools-quick-title">빠른 실행</h3><p>모든 도구는 새 창으로 열립니다.</p></div>
+          <div class="tools-quick__grid" data-tools-quick></div>
+        </section>
+        <div class="tools-directory">
+          <nav class="tools-nav" aria-label="업무 분류"><p class="tools-nav__label">업무별 찾기</p><div class="tools-nav__links" data-tools-nav></div></nav>
+          <div class="tools-groups" data-tools-groups></div>
+        </div>
+        <noscript><p>업무 도구 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
       </div>
     </section>
 
@@ -741,6 +747,6 @@
   <script src="/assets/g188-systems.js?v=20261106-t41" defer></script>
   <script src="/assets/hub-menu.js?v=20261121-intra" defer></script>
   <script src="/assets/perf-link.js?v=20261121-yr" defer></script>
-  <script type="module" src="/future188-v2/main.js?v=20261117-hub15"></script>
+  <script type="module" src="/future188-v2/main.js?v=20261218-hub-b"></script>
 </body>
 </html>
