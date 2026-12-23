@@ -390,16 +390,71 @@
       border: 1px solid rgba(255,241,196,.75); background: var(--lux-gold-fill); color: #17120a; font-weight: 800; font-size: 14px;
     }
     .obtn.line { background: transparent; border-color: var(--line); color: var(--lux-ink); font-weight: 700; }
-    .sys { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
-    .sys a {
-      display: grid; gap: 4px; padding: 14px 16px; min-height: 92px; border: 1px solid var(--line-2); border-radius: var(--r-ctl);
-      background: rgba(255,255,255,.025); transition: border-color .25s, background-color .25s;
+    /* 업무 흐름별 도구. 필터가 실행되지 않아도 목록과 링크는 모두 보인다. */
+    #systems { margin-top: 14px; background: radial-gradient(800px 260px at 8% 0%, rgba(222,183,85,.07), transparent), #0c0e12; }
+    #systems [hidden] { display: none !important; }
+    .sys-head, .sys-links { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; }
+    #systems .lead { margin: 0; font-size: 14px; line-height: 1.6; }
+    .sys-head a, .sys-links a, .sys-tip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 650; line-height: 1.45; color: var(--lux-gold-hi); }
+    .sys-head a { padding: 8px 15px; border: 1px solid rgba(232,201,106,.34); border-radius: var(--r-ctl); background: rgba(232,201,106,.06); }
+    .sys-head a:hover, .sys-tip:hover, .sys-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .sys-access { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 12px 0 0; color: var(--lux-ink-2); font-size: 13px; line-height: 1.55; }
+    .sys-access span { flex: none; }
+    .sys-filters { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 7px; margin: 10px 0 0; }
+    .sys-filters button {
+      display: flex; gap: 7px; justify-content: center; align-items: center; min-height: 48px; padding: 8px 4px;
+      cursor: pointer; font: inherit; font-size: 15px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em;
+      color: var(--lux-ink); border: 1px solid rgba(255,255,255,.16); border-radius: 11px; background: #171a20;
     }
-    .sys a:hover { border-color: rgba(232,201,106,.55); background: rgba(232,201,106,.06); }
-    .sys b { color: #fff; font-size: 15px; }
-    .sys span { color: var(--lux-ink-2); font-size: 13px; line-height: 1.55; }
-    .sys em { justify-self: start; font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--lux-gold-hi); }
-    .sys em.open { color: #6ee7b7; border-color: rgba(110,231,183,.4); }
+    .sys-filters button:hover { border-color: var(--lux-gold-hi); }
+    .sys-filters svg { width: 19px; height: 19px; color: var(--lux-gold-hi); flex: none; }
+    .sys-filters button[aria-pressed="true"] { background: #f1d78b; color: #18140b; border-color: #ffedbb; font-weight: 800; }
+    .sys-filters [aria-pressed="true"] svg { color: inherit; }
+    .sys-stage { display: grid; align-items: start; grid-template-columns: minmax(0,1fr) minmax(0,2.05fr); gap: 24px; padding: 25px 0; }
+    .sys-stage + .sys-stage, .sys-common, .sys-links { border-top: 1px solid var(--line); }
+    .sys-stages[data-filtered] .sys-stage { border-top: 0; }
+    .sys-common .sys-label { color: #c6ccd8; }
+    .sys a > span, .sys-case { text-wrap: balance; }
+    .sys-filters button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .sys-label { display: flex; gap: 9px; align-items: center; margin: 0; font-size: 14px; letter-spacing: .015em; font-weight: 700; color: var(--lux-gold-hi); }
+    .sys-label span { font-variant-numeric: tabular-nums; padding-right: 9px; border-right: 1px solid rgba(232,201,106,.42); line-height: 1; }
+    .sys-stage h3 { margin: 9px 0 6px; color: #fff; font-size: clamp(17px,1.8vw,20px); font-weight: 720; letter-spacing: -.036em; line-height: 1.42; text-wrap: balance; }
+    .sys-case { margin: 0; color: var(--lux-ink-2); font-size: 14px; line-height: 1.65; }
+    .sys-tip { font-size: 13px; text-underline-offset: 3px; }
+    .sys { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .sys a { position: relative; display: flex; flex-direction: column; align-items: start; gap: 5px; min-width: 0; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: var(--r-ctl); background: linear-gradient(115deg,#181b21,#13161c); transition: border-color .2s; }
+    .sys a:hover, .sys a:focus-visible { border-color: var(--lux-gold-hi); background: #201f1a; }
+    .sys a > i { position: absolute; right: 14px; top: 13px; color: var(--lux-ink-2); font: normal 18px/1.3 system-ui; }
+    .sys a:hover > i { color: var(--lux-gold-hi); }
+    .sys b { color: #fff; font-size: 17px; line-height: 1.45; letter-spacing: -.02em; }
+    .sys a > span { color: var(--lux-ink-2); font-size: 14px; line-height: 1.55; }
+    .sys em { margin: 0 18px 3px 0; font-size: 12px; font-weight: 650; font-style: normal; line-height: 1.5; color: #f1d78b; }
+    .sys em.open { color: #83dfbc; }
+    .sys em.hub { color: #adcfff; }
+    .sys-links { justify-content: flex-start; gap: 0 22px; padding-top: 10px; }
+    .sys-links a:last-child { margin-left: auto; color: var(--lux-ink-2); }
+    .sys-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 880px) {
+      .sys-stage { grid-template-columns: minmax(0,1fr); gap: 13px; padding: 22px 0; }
+      .sys-stage h3 { font-size: 19px; }
+      .sys-filters { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    }
+    @media (max-width: 590px) {
+      #systems { padding: 18px 15px 12px; }
+      .sys-head { gap: 2px; }
+      .sys-access { margin-top: 0; gap: 14px; text-wrap: pretty; }
+      .sys-head a { padding: 0; background: none; border: 0; }
+      .sys-filters { margin-top: 8px; gap: 6px; }
+      .sys-filters button { min-height: 60px; flex-direction: column; font-size: 14px; gap: 4px; padding: 6px 2px; }
+      .sys-stage h3 { font-size: 18px; margin-top: 6px; text-wrap: pretty; }
+      .sys { grid-template-columns: minmax(0,1fr); gap: 8px; }
+      .sys a { padding: 13px 15px; gap: 3px; }
+      .sys em { margin-bottom: 0; }
+      .sys-links { gap: 0 17px; }
+      .sys-links a { font-size: 13px; }
+      .sys-links a:last-child { margin-left: 0; }
+    }
+    @media (forced-colors: active) { .sys-filters [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -4px; } }
     .gate-help { margin: 8px 6px 0; color: var(--lux-ink-2); font-size: 13px; line-height: 1.6; }
     .gate-help a { color: var(--lux-gold-hi); text-decoration: underline; text-underline-offset: 3px; }
     .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -407,8 +462,8 @@
     .sys-foot { max-width: 1080px; margin: 0 auto; padding: 8px clamp(16px,4vw,34px) 40px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; color: var(--lux-ink-2); font-size: 13px; }
     .sys-foot a { color: var(--lux-ink); }
     .foot-admin { min-height: 36px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--lux-mute); font: inherit; font-size: 12px; cursor: pointer; }
-    @media (max-width: 900px) { .steps, .sys { grid-template-columns: repeat(2, minmax(0,1fr)); } .onb-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 520px) { .steps, .sys { grid-template-columns: 1fr; } .steps li { min-height: 0; } }
+    @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0,1fr)); } .onb-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } .steps li { min-height: 0; } }
 
     @media (max-width: 760px) {
       .consult { grid-template-columns: 1fr; }
@@ -580,7 +635,7 @@
       <h1>상담 연습부터<br><em>보상·전산 질문까지</em></h1>
       <p>합류 후에는 AI 코치와 고객 상담을 연습하고, 보상&nbsp;기준과 전산&nbsp;절차는 전용 답변기에 물어보세요.</p>
       <div class="join-actions">
-        <a class="join-primary" href="https://open.kakao.com/o/sFMF26y" target="_blank" rel="noopener noreferrer" aria-label="카카오톡으로 합류 상담하기 (새 창)">카카오톡으로 합류 상담하기 <span aria-hidden="true">↗</span></a>
+        <a class="join-primary" href="https://open.kakao.com/o/sFMF26y" target="_blank" rel="noopener noreferrer" aria-label="김상현이사에게 이직문의하기 (카카오톡, 새 창)">김상현이사에게 이직문의하기<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
         <a class="join-enter" href="#gateForm" data-enter>합류 확정자 · 입점코드 입력</a>
       </div>
       <nav class="join-shortcuts" aria-label="합류 준비 바로가기">
@@ -765,25 +820,164 @@
       </div>
     </div>
 
-    <div class="onb-card" id="systems" style="margin-top:14px">
-      <h2>188 업무 시스템 한눈에</h2>
-      <p class="lead">합류 후 쓰게 될 도구입니다. '설계사 전용'은 188 인트라넷에 가입하고 승인을 받으면 열립니다.</p>
-      <div class="sys">
-        <a href="https://www.primeasset.info/members/" target="_blank" rel="noopener"><em>먼저 가입</em><b>188 인트라넷</b><span>업무 도구·AI·보험자료를 한곳에서 쓰는 설계사 전용 공간</span></a>
-        <a href="https://www.primeasset.info/members/coach/" target="_blank" rel="noopener"><em>설계사 전용</em><b>실전상담 통합코치</b><span>화법 코치, 상담 연습, 영업능력 진단</span></a>
-        <a href="https://www.primeasset.info/members/claim/" target="_blank" rel="noopener"><em>설계사 전용</em><b>보험보상 답변기</b><span>보상 실무 질문에 문서 근거로 답변</span></a>
-        <a href="https://www.primeasset.info/members/it/" target="_blank" rel="noopener"><em>설계사 전용</em><b>전산 답변기</b><span>보험사 전산 업무 질문 답변</span></a>
-        <a href="https://www.primeasset.info/members/articles/" target="_blank" rel="noopener"><em>설계사 전용</em><b>작성글 모음</b><span>보험 정보 글 초안을 골라 내 글로 활용</span></a>
-        <a href="https://www.primeasset.info/product/" target="_blank" rel="noopener"><em>설계사 전용</em><b>상품 통합 분석기</b><span>보험 상품을 비교·분석</span></a>
-        <a href="https://www.primeasset.info/performance/" target="_blank" rel="noopener"><em class="open">누구나</em><b>사업부 실적보드</b><span>프리미엄사업부 실적 현황</span></a>
-        <a href="https://www.primeasset.info/wiki/" target="_blank" rel="noopener"><em>설계사 로그인 필요</em><b>보험위키</b><span>보험 용어·제도 정리</span></a>
-        <a href="https://www.primeasset.info/news/" target="_blank" rel="noopener"><em class="open">누구나</em><b>최신 보험뉴스</b><span>업계 뉴스와 이슈</span></a>
-        <a href="https://bohumnote.com/" target="_blank" rel="noopener"><em class="open">누구나</em><b>보험노트</b><span>고객이 검색으로 찾아오는 보험 정보 홈페이지 · 설계사 입점 활동</span></a>
-        <a href="https://bohumlive.com/" target="_blank" rel="noopener"><em class="open">누구나</em><b>보험라이브(보라)</b><span>설계사끼리 영업·상품·보상 경험을 나누는 익명 커뮤니티</span></a>
-        <a href="https://www.primeasset.info/" target="_blank" rel="noopener"><em class="open">누구나</em><b>프리미엄사업부 홈페이지</b><span>사업부 소개와 합류 안내</span></a>
+    <div class="onb-card" id="systems" role="region" aria-labelledby="work-title">
+      <div class="sys-head">
+        <div>
+          <h2 id="work-title">188 업무 시스템 한눈에</h2>
+          <p class="lead">업무를 고르면 필요한 도구와 활용 예시가 보입니다.</p>
+        </div>
+        <a href="https://www.primeasset.info/members/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">188 인트라넷 가입·로그인 <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="sys-access">설계사 전용 도구는 가입 승인 후 등급에 따라 열립니다. <span id="work-external">↗ 새 창</span></p>
+      <div class="sys-filters" role="group" aria-label="업무 단계 선택" hidden>
+        <button type="button" data-work="all" aria-pressed="true" aria-controls="work-groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>전체 보기</button>
+        <button type="button" data-work="meet" aria-pressed="false" aria-controls="work-groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M8 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M18 7v8m-4-4h8"/></svg>고객 발굴</button>
+        <button type="button" data-work="prepare" aria-pressed="false" aria-controls="work-groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 2H5v20h14V8l-6-6Zm0 0v6h6M8 12h8M8 16h5"/></svg>상담 준비</button>
+        <button type="button" data-work="talk" aria-pressed="false" aria-controls="work-groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 18l-5 3 1-6a8 8 0 0 1-1-4c0-5 4-8 9-8s9 3 9 8-4 8-9 8a10 10 0 0 1-4-1ZM8 10h8M8 14h4"/></svg>상담 진행</button>
+        <button type="button" data-work="office" aria-pressed="false" aria-controls="work-groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v13H2zM12 17v4M8 21h8M6 8l3 2-3 2M12 12h4"/></svg>계약·전산</button>
+        <button type="button" data-work="claim" aria-pressed="false" aria-controls="work-groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6l-9-4ZM8 12l3 3 5-6"/></svg>보상·관리</button>
+      </div>
+      <p class="sys-sr" role="status" aria-atomic="true" id="work-status"></p>
+      <div class="sys-stages" id="work-groups">
+        <section class="sys-stage" data-stage="meet" aria-labelledby="work-meet">
+          <div>
+            <p class="sys-label" id="work-meet"><span>01</span>고객 발굴</p>
+            <h3>새 고객은 어디서 만날까요?</h3>
+            <p class="sys-case">보험비교 카페에서 고객이 자주 묻는 질문을 살펴보고, 온라인·DB영업 매뉴얼로 첫 연락을 준비하세요.</p>
+            <a class="sys-tip" href="https://188.primeasset.info/#tools-materials" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">DB영업 자료 찾기 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="sys">
+            <a href="https://bohumnote.com/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em class="open">누구나</em><b>보험노트</b><span>고객이 검색으로 찾는 보험 글과 입점 설계사의 활동을 살펴보세요.</span><i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://www.primeasset.info/members/articles/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>설계사 전용</em><b>작성글 모음</b><span>보험 글 초안을 골라 보관함에 담으세요.</span><i aria-hidden="true">↗</i>
+            </a>
+          </div>
+        </section>
+        <section class="sys-stage" data-stage="prepare" aria-labelledby="work-prepare">
+          <div>
+            <p class="sys-label" id="work-prepare"><span>02</span>상담 준비</p>
+            <h3>두 설계안의 차이를 어떻게 설명할까요?</h3>
+            <p class="sys-case">상품별 조건을 나란히 비교하고, 고객에게 설명할 보장과 용어를 미리 정리하세요.</p>
+            <a class="sys-tip" href="https://188.primeasset.info/#tools-materials" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">자료검색기·상품저장소 찾기 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="sys">
+            <a href="https://www.primeasset.info/product/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>설계사 전용</em><b>상품 통합 분석기</b><span>비교할 보험 상품의 조건을 항목별로 살펴보세요.</span><i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://www.primeasset.info/members/plan/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>설계사 전용 · 시험 중</em><b>설계안요약</b><span>설계서 PDF 요약과 견적 비교 후 원본도 확인하세요.</span><i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://www.primeasset.info/wiki/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>로그인 필요</em><b>보험위키</b><span>낯선 보험 용어와 보장 내용, 청구 절차를 찾아보세요.</span><i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://www.primeasset.info/members/b2b/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>설계사 전용</em><b>법인영업 지원</b><span>기업에 맞는 지원사업을 찾아 방문 상담을 준비하세요.</span><i aria-hidden="true">↗</i>
+            </a>
+          </div>
+        </section>
+        <section class="sys-stage" data-stage="talk" aria-labelledby="work-talk">
+          <div>
+            <p class="sys-label" id="work-talk"><span>03</span>상담 진행</p>
+            <h3>“보험은 이미 있어요.” 어떻게 대화를 이어갈까요?</h3>
+            <p class="sys-case">AI 영업비서로 대화를 연습하세요. 혼자 풀기 어려운 질문은 익명 질문방에서도 나눌 수 있습니다.</p>
+          </div>
+          <div class="sys">
+            <a href="https://www.primeasset.info/members/coach/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>설계사 전용</em><b>실전상담 통합코치</b><span>고객의 반응에 맞춰 답하는 법을 연습하고 상담 역량을 진단하세요.</span><i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://www.primeasset.info/members/#home" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>설계사 전용</em><b>AI 질문</b><span>보험 업무 중 생긴 궁금증을 인트라넷에서 물어보세요.</span><i aria-hidden="true">↗</i>
+            </a>
+          </div>
+        </section>
+        <section class="sys-stage" data-stage="office" aria-labelledby="work-office">
+          <div>
+            <p class="sys-label" id="work-office"><span>04</span>계약·전산</p>
+            <h3>계약 내용을 바꾸려면 어느 메뉴로 가나요?</h3>
+            <p class="sys-case">보험사와 변경할 내용을 정해 배서 메뉴와 처리 순서를 찾으세요. 증명서 발급은 팜스에서 할 수 있습니다.</p>
+          </div>
+          <div class="sys">
+            <a href="https://www.primeasset.info/members/it/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>설계사 전용</em><b>전산 답변기</b><span>보험사별 전산 매뉴얼에서 필요한 메뉴와 처리 순서를 확인하세요.</span><i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://188.primeasset.info/#tools-claims" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em class="hub">도구 허브 경유 · 사내 전용</em><b>팜스 찾기</b><span>허브의 ‘보상·전산’에서 팜스를 선택해 보험사 전산으로 이동하세요.</span><i aria-hidden="true">↗</i>
+            </a>
+          </div>
+        </section>
+        <section class="sys-stage" data-stage="claim" aria-labelledby="work-claim">
+          <div>
+            <p class="sys-label" id="work-claim"><span>05</span>보상·관리</p>
+            <h3>고객이 통원비 청구를 문의한다면?</h3>
+            <p class="sys-case">보상 기준과 비슷한 사례를 찾아보세요. 실제 지급 여부는 해당 계약의 약관과 보험사 심사에 따라 달라집니다.</p>
+          </div>
+          <div class="sys">
+            <a href="https://www.primeasset.info/members/claim/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>설계사 전용</em><b>보험보상 답변기</b><span>보상 질문에 대한 참고 답변과 판례·분쟁조정 사례를 확인하세요.</span><i aria-hidden="true">↗</i>
+            </a>
+            <a href="https://www.primeasset.info/qa/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+              <em>로그인 필요</em><b>보험자료</b><span>약관과 보상 관련 질문·답변을 찾아 안내할 내용을 점검하세요.</span><i aria-hidden="true">↗</i>
+            </a>
+          </div>
+        </section>
+      </div>
+      <section class="sys-stage sys-common" aria-labelledby="work-more">
+        <div>
+          <p class="sys-label" id="work-more">공통 지원</p>
+          <h3>교육과 현장 소식을 한곳에서</h3>
+          <p class="sys-case">스탠다드캠퍼스와 오프라인 교육에서 배운 내용을 복습하고, 보험정보공유방에서 비교 자료를 나눕니다.</p>
+          <a class="sys-tip" href="https://188.primeasset.info/#tools-community" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">보험 카페·커뮤니티 찾기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="sys">
+          <a href="https://bohumlive.com/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+            <em class="open">누구나</em><b>보험라이브(보라)</b><span>설계사들이 익명으로 나누는 영업·상품·보상 경험을 읽어보세요.</span><i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://www.primeasset.info/news/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+            <em class="open">누구나</em><b>최신 보험뉴스</b><span>보험업계에서 새로 나온 소식과 이슈를 확인하세요.</span><i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://www.primeasset.info/performance/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+            <em class="open">누구나</em><b>사업부 실적보드</b><span>프리미엄사업부의 실적 현황을 확인하세요.</span><i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://www.primeasset.info/" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">
+            <em class="open">누구나</em><b>프리미엄사업부 홈페이지</b><span>사업부 소개와 교육·영업 지원, 합류 안내를 살펴보세요.</span><i aria-hidden="true">↗</i>
+          </a>
+        </div>
+      </section>
+      <div class="sys-links">
+        <a href="https://188.primeasset.info/#sales-support" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">교육·영업지원 보기 <span aria-hidden="true">↗</span></a>
+        <a href="https://188.primeasset.info/#tools" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">업무 도구 허브 <span aria-hidden="true">↗</span></a>
+        <a href="https://www.primeasset.info/members/?tools=1#home" target="_blank" rel="noopener noreferrer" aria-describedby="work-external">인트라넷 업무도구 <span aria-hidden="true">↗</span></a>
+        <a href="#systems">업무 다시 고르기 <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </section>
+  <script id="work-filter">
+    (() => {
+      const root = document.getElementById('systems');
+      const filters = root.querySelector('.sys-filters');
+      const buttons = [...filters.querySelectorAll('[data-work]')];
+      const groups = root.querySelector('#work-groups');
+      const stages = [...groups.querySelectorAll('[data-stage]')];
+      const status = root.querySelector('#work-status');
+      function select(button) {
+        const key = button.dataset.work;
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        stages.forEach(item => { item.hidden = key !== 'all' && item.dataset.stage !== key; });
+        groups.toggleAttribute('data-filtered', key !== 'all');
+        const count = groups.querySelectorAll('[data-stage]:not([hidden]) .sys a').length;
+        status.textContent = `${button.textContent.trim()} · 업무 바로가기 ${count}개. 공통 지원은 아래에 있습니다.`;
+      }
+      buttons.forEach(button => button.addEventListener('click', () => select(button)));
+      document.querySelectorAll('a[href="#systems"]').forEach(link => {
+        link.addEventListener('click', event => {
+          if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) select(buttons[0]);
+        });
+      });
+      filters.hidden = false;
+    })();
+  </script>
 
   <footer class="sys-foot">
     <span>문의: 김상현 이사 <a href="tel:01087149262">010-8714-9262</a> · <a href="https://open.kakao.com/o/sFMF26y" target="_blank" rel="noopener noreferrer">카카오톡</a></span>
