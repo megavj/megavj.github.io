@@ -1,5 +1,5 @@
 /* 홍보영상 구역 — 누르기 전에는 대표 사진만 보이고 영상은 받지 않습니다. */
-.film { position: relative; padding: clamp(40px, 4.5vw, 64px) 0 clamp(40px, 5vw, 72px); }
+.film { position: relative; padding: clamp(20px, 2.4vw, 36px) 0 clamp(36px, 3.6vw, 52px); }
 .film__head { margin: 0 0 clamp(20px, 3vw, 32px); text-align: center; }
 .film__head h2 { margin: 10px 0 0; font-size: clamp(28px, 3.6vw, 46px); font-weight: 700; line-height: 1.2; letter-spacing: -.045em; }
 .film__head h2 em { font-style: normal; color: var(--lux-gold-hi, #e8c96a); }
@@ -43,3 +43,9 @@
 /* 영상이 보이는 동안 따라다니는 상담 버튼은 숨겨 재생 조절 버튼을 가리지 않게 합니다. */
 .film-on [data-sticky-cta] { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 @media (prefers-reduced-motion: reduce) { .film__btn { transition: none; } }
+
+/* 첫 페이지 간격 축소(2026-12-28 이사님 요청). film.css는 index.html에서만 불러오므로 다른 페이지에는 영향 없음. */
+:root { --lux-section: clamp(52px, 5.6vw, 84px); }
+body .hero { min-height: min(100svh, 820px); padding-bottom: 28px; }
+body .section-head { margin-bottom: clamp(24px, 3vw, 40px); }
+body #tools { padding-bottom: var(--lux-section); }
