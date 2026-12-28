@@ -13,24 +13,22 @@
 .film__play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .film__play:focus-visible { outline: 3px solid var(--lux-gold-hi, #e8c96a); outline-offset: -6px; border-radius: inherit; }
 .film__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 30px 18px 24px;
-  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
   background: linear-gradient(180deg, #f3dc97, #c9a227);
   color: #15110a;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -.02em;
   box-shadow: 0 14px 44px rgba(0, 0, 0, .55);
   transition: transform .25s ease;
 }
-.film__btn svg { width: 22px; height: 22px; fill: currentColor; }
+.film__btn svg { width: 36px; height: 36px; fill: currentColor; }
 @media (hover: hover) { .film__play:hover .film__btn { transform: scale(1.05); } }
 @media (max-width: 700px) {
   .film__frame { aspect-ratio: 4 / 5; }
-  .film__btn { font-size: 16px; }
+  .film__btn { width: 72px; height: 72px; }
+  .film__btn svg { width: 31px; height: 31px; }
 }
 /* 영상이 보이는 동안 따라다니는 상담 버튼은 숨겨 재생 조절 버튼을 가리지 않게 합니다. */
 .film-on [data-sticky-cta] { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
