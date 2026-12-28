@@ -1,5 +1,5 @@
 /* 홍보영상 구역 — 누르기 전에는 대표 사진만 보이고 영상은 받지 않습니다. */
-.film { position: relative; padding: clamp(20px, 2.4vw, 36px) 0 clamp(36px, 3.6vw, 52px); }
+.film { position: relative; padding: 16px 0 clamp(36px, 3.6vw, 52px); }
 .film__frame {
   position: relative;
   width: 100%;
@@ -38,6 +38,6 @@
 
 /* 첫 페이지 간격 축소(2026-12-28 이사님 요청). film.css는 index.html에서만 불러오므로 다른 페이지에는 영향 없음. */
 :root { --lux-section: clamp(52px, 5.6vw, 84px); }
-body .hero { min-height: min(100svh, 820px); padding-bottom: 28px; }
+body .hero { min-height: 0; padding-bottom: 0; }
 body .section-head { margin-bottom: clamp(24px, 3vw, 40px); }
 body #tools { padding-bottom: var(--lux-section); }
