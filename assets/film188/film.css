@@ -1,19 +1,12 @@
 /* 홍보영상 구역 — 누르기 전에는 대표 사진만 보이고 영상은 받지 않습니다. */
 .film { position: relative; padding: clamp(20px, 2.4vw, 36px) 0 clamp(36px, 3.6vw, 52px); }
-.film__head { margin: 0 0 clamp(20px, 3vw, 32px); text-align: center; }
-.film__head h2 { margin: 10px 0 0; font-size: clamp(28px, 3.6vw, 46px); font-weight: 700; line-height: 1.2; letter-spacing: -.045em; }
-.film__head h2 em { font-style: normal; color: var(--lux-gold-hi, #e8c96a); }
 .film__frame {
   position: relative;
   width: 100%;
-  max-width: min(1080px, max(560px, calc((100vh - 330px) * 16 / 9)));
-  margin: 0 auto;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid var(--lux-line-strong, rgba(232, 201, 106, .3));
   border-radius: var(--lux-r, 22px);
   background: #07080b;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
 }
 .film__frame img, .film__frame video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .film__frame video { object-fit: contain; background: #000; }
@@ -35,9 +28,8 @@
 }
 .film__btn svg { width: 22px; height: 22px; fill: currentColor; }
 @media (hover: hover) { .film__play:hover .film__btn { transform: scale(1.05); } }
-.film__cta { display: flex; justify-content: center; margin: 24px 0 0; }
 @media (max-width: 700px) {
-  .film__frame { max-width: 520px; aspect-ratio: 4 / 5; }
+  .film__frame { aspect-ratio: 4 / 5; }
   .film__btn { font-size: 16px; }
 }
 /* 영상이 보이는 동안 따라다니는 상담 버튼은 숨겨 재생 조절 버튼을 가리지 않게 합니다. */
